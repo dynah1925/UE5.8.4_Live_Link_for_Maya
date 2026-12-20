@@ -1,0 +1,10 @@
+{
+  "subjects": [
+    {"root": "|HeroA|Root_A", "subject": "Root_A"},
+    {"root": "|HeroB|Root_B", "subject": "Root_B"}
+  ],
+  "props": [
+    {"node": "|Traffic|Car_01_CTL", "actor": "Car_01"},
+    {"node": "|Traffic|Car_02_CTL", "actor": "Car_02"}
+  ]
+}
