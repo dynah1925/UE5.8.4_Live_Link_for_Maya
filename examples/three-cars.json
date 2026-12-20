@@ -1,0 +1,7 @@
+{
+  "props": [
+    {"node": "|Car_01_CTL", "actor": "Car_01"},
+    {"node": "|Car_02_CTL", "actor": "Car_02"},
+    {"node": "|Car_03_CTL", "actor": "Car_03"}
+  ]
+}
