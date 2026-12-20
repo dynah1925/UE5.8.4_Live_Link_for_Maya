@@ -1,5 +1,11 @@
 
 
+
+
+
+
+
+
 # UE 5.8.4 Live Link for Maya
 
 **Mayaで車やカメラにキーを打ち、UEの映像をMayaの右画面で確認。**<br>
@@ -7,13 +13,12 @@ Windows 11 x64 ｜ Maya 2026.3 ｜ Unreal Engine 5.8.4 ｜ [MIT](LICENSE)
 
 **[Windows版のダウンロード（Releases）](https://github.com/dynah1925/UE5.8.4_Live_Link_for_Maya/releases)**　右画面にUE映像を表示する場合は、ビルド済みの `UE5.8.4_Live_Link_for_Maya-Win64.zip` を選びます。
 
-[日本語の図解ガイド（PDF）](docs/Guide_JA.pdf) · [車3台のサンプル](examples/README.md) · [24fpsの計測記録](docs/Performance.md) · [English setup](docs/English.md)
+[日本語の図解ガイド（PDF）](docs/Guide_JA.pdf) · [24fpsの計測記録](docs/Performance.md) · [English setup](docs/English.md)
 
-| 車3台の位置・回転を同期 | カメラを回り込ませる |
-|:---:|:---:|
-| ![MayaのキーでUE上の赤、緑、黄の車を動かす](docs/media/props.gif) | ![MayaのカメラでUEの車を周回する](docs/media/camera.gif) |
 
-Mayaで評価したキーをUEに送り、UEビューポートをコマごとに収録しました。各GIFは72コマ・3秒でループします。下部には送信した座標やカメラ角度を表示しています。
+https://github.com/user-attachments/assets/9d5dc720-f4d5-40ec-a8b8-eb51f396db2f
+
+Mayaで評価したキーをUEに送り、UEビューポートをコマごとに収録しました。
 
 ## まずはカメラをつなぐ
 
