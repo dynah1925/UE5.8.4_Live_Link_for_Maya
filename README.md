@@ -3,6 +3,8 @@
 **Mayaで車やカメラにキーを打ち、UEの映像をMayaの右画面で確認。**<br>
 Windows 11 x64 ｜ Maya 2026.3 ｜ Unreal Engine 5.8.4 ｜ [MIT](LICENSE)
 
+**[Windows版のダウンロード（Releases）](https://github.com/dynah1925/UE5.8.4_Live_Link_for_Maya/releases)**　右画面にUE映像を表示する場合は、ビルド済みの `UE5.8.4_Live_Link_for_Maya-Win64.zip` を選びます。
+
 [日本語の図解ガイド（PDF）](docs/Guide_JA.pdf) · [車3台のサンプル](examples/README.md) · [24fpsの計測記録](docs/Performance.md) · [English setup](docs/English.md)
 
 | 車3台の位置・回転を同期 | カメラを回り込ませる |
@@ -13,15 +15,15 @@ Mayaで評価したキーをUEに送り、UEビューポートをコマごとに
 
 ## まずはカメラをつなぐ
 
-1. **Code → Download ZIP** で取得し、フォルダごと展開します。MayaとUEは同じPC・同じWindowsユーザーで起動します。別のPCにも一式を移して使えます。
+1. Windows版、または **Code → Download ZIP** で取得したソース版をフォルダごと展開します。MayaとUEは同じPC・同じWindowsユーザーで起動します。別のPCにも一式を移して使えます。
 2. UEの **Edit → Plugins** で Python Editor Script Plugin、Editor Scripting Utilities、Sequencer Scripting、Live Link を有効にし、再起動します。
 3. レベルを開き、Playを停止。Perspectiveビューのカメラ固定を解除し、**File → Execute Python Script** で `DualView_UE.py` を実行します。
-4. MayaでPerspectiveビューを開き、`DualView_Maya.py` をビューポートにドロップ。対象のUEを選び、**Maya camera → UE work view** をオンにして **Connect**。左の視点を動かすとUEが追従します。
+4. MayaでPerspectiveビューを開き、`DualView_Maya.py` をビューポートにドロップ。対象のUEを選び、最初は映像・背景をオフにし、**Maya camera → UE work view** をオンにして **Connect**。左の視点を動かすとUEが追従します。
 5. 終了はMayaの **Stop**。UEの待受も終えるには `Stop_UE.py` を実行します。レベル変更後は手順3から再接続します。
 
 ## 必要な機能を追加する
 
-- **右画面のUE映像**　ソース版は `Build_Windows.cmd capture` で補助EXEを作ります。Mayaに左右2つの3Dビューを並べ、**UE preview in right Maya panel** をオンにします。左の背景も重ねる場合は [ビルド手順](docs/English.md#native-build) を参照してください。
+- **右画面のUE映像**　Windows版は展開後そのまま使えます。ソース版は `Build_Windows.cmd capture` で補助EXEを作ります。Mayaに左右2つの3Dビューを並べ、**UE preview in right Maya panel** をオンにします。左の背景も重ねる場合は [ビルド手順](docs/English.md#native-build) を参照してください。
 - **車・小物**　[設定例](profile.example.json) を同じ階層の `profile.json` にコピー。使わない行は削除して、MayaのフルパスとUEの一意なアクターラベルを指定します。親のないMovableアクターが対象です。**Preview prop transforms** で位置と回転をプレビューします。最大32件です。
 - **キャラクター**　対応するAutodesk Unreal Live Link for Mayaが別途必要です。ジョイントとSubjectの対応を最大16件設定できます。UE側でもMessage Busソースと骨格への割り当てが必要です。
 - **時間**　Mayaの時間単位をfilm（24 fps）、再生速度をリアルタイムにします。UEでシーケンスを開いて一時停止し、**Follow Maya time** をオンにします。
