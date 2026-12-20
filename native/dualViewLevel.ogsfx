@@ -1,0 +1,21 @@
+uniform mat4 matrixVP : WorldViewProjection;
+uniform texture2D levelImage;
+uniform sampler2D levelSample = sampler_state { Texture = <levelImage>; };
+attribute Inputs { vec4 position : POSITION; vec3 tex : TEXCOORD0; }
+attribute Interpolants { vec2 st : TEXCOORD0; }
+attribute Output { vec4 col : COLOR0; }
+GLSLShader quad {
+    void main(){ gl_Position=matrixVP*position; st=tex.xy; }
+}
+GLSLShader level {
+    void main(){
+        vec3 c=clamp(texture(levelSample,st).rgb,0.0,1.0);
+        col=vec4(mix(c*12.92,1.055*pow(c,vec3(1.0/2.4))-0.055,step(vec3(0.0031308),c)),1.0);
+    }
+}
+technique Main {
+    pass p0 {
+        VertexShader (in Inputs,out Interpolants)=quad;
+        PixelShader (in Interpolants,out Output)=level;
+    }
+}
